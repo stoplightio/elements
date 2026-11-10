@@ -60,15 +60,15 @@
     "@scarf/scarf": "^1.4.0",
     "@stoplight/elements-core": "~9.0.29",
     "@stoplight/http-spec": "^7.1.0",
-    "@stoplight/json": "^3.18.1",
+    "@stoplight/json": "^3.21.7",
     "@stoplight/mosaic": "^1.53.6",
     "@stoplight/types": "^14.1.1",
     "@stoplight/yaml": "^4.3.0",
-    "@tanstack/react-query": "^5.104.0",
+    "@tanstack/react-query": "^5.107.1",
     "classnames": "^2.2.6",
     "file-saver": "^2.0.5",
     "lodash": "^4.17.21",
-    "react-router": "^8.5.0"
+    "react-router": "^8.5.1"
   },
   "devDependencies": {
     "@fortawesome/free-solid-svg-icons": "^6.1.1",
@@ -83,7 +83,7 @@
     "@types/react-dom": "19.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "storybook": "10.6.3"
+    "storybook": "10.6.6"
   },
   "publishConfig": {
     "directory": "dist"

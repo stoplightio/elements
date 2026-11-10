@@ -54,7 +54,7 @@
   "dependencies": {
     "@scarf/scarf": "^1.4.0",
     "@stoplight/http-spec": "^7.1.0",
-    "@stoplight/json": "^3.21.0",
+    "@stoplight/json": "^3.21.7",
     "@stoplight/json-schema-ref-parser": "^9.2.7",
     "@stoplight/json-schema-sampler": "0.3.0",
     "@stoplight/json-schema-tree": "^4.0.0",
@@ -67,19 +67,19 @@
     "@stoplight/react-error-boundary": "^3.0.0",
     "@stoplight/types": "^14.1.1",
     "@stoplight/yaml": "^4.3.0",
-    "@tanstack/react-query": "^5.104.0",
+    "@tanstack/react-query": "^5.107.1",
     "classnames": "^2.2.6",
     "httpsnippet-lite": "^3.0.5",
-    "jotai": "3.0.1",
+    "jotai": "3.0.2",
     "json-schema": "^0.4.0",
     "lodash": "^4.17.21",
     "nanoid": "^3.1.32",
     "prop-types": "^15.7.2",
-    "react-router": "^8.5.0",
+    "react-router": "^8.5.1",
     "tslib": "^2.1.0",
     "urijs": "^1.19.11",
     "util": "^0.12.4",
-    "xml-formatter": "^3.6.3"
+    "xml-formatter": "^3.7.0"
   },
   "devDependencies": {
     "@fortawesome/free-solid-svg-icons": "^6.1.1",
@@ -96,7 +96,7 @@
     "@types/urijs": "^1.19.19",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "storybook": "10.6.3"
+    "storybook": "10.6.6"
   },
   "publishConfig": {
     "directory": "dist"
