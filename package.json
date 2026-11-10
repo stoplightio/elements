@@ -22,7 +22,7 @@
     "@storybook/addon-docs": "10.6.6",
     "@storybook/react": "10.6.6",
     "@storybook/react-vite": "10.6.6",
-    "@testing-library/jest-dom": "^6",
+    "@testing-library/jest-dom": "^7.0.1",
     "@vitest/coverage-v8": "5.0.5",
     "cssnano": "^9.9.0",
     "eslint": "^9.39.5",
@@ -53,10 +53,11 @@
   },
   "overrides": {
     "@types/react": "19.3.0",
-    "npm": "11.19.1",
     "nx": {
       "undici": "^7.30.1"
-    }
+    },
+    "minimatch@^10": "^11.0.5",
+    "glob@^13": "^14.0.4"
   },
   "scripts": {
     "build": "npm run build -w @stoplight/elements-core && npm run build -w @stoplight/elements && npm run build -w @stoplight/elements-dev-portal",
