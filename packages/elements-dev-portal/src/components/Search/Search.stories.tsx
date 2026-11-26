@@ -147,5 +147,3 @@ export const Playground: StoryFn<SearchWrapperProps> = args => <SearchWrapper {.
 export const EmbeddedSearch: StoryFn<SearchWrapperProps> = args => <EmbeddedSearchWrapper {...args} />;
 
 Playground.storyName = 'Studio Demo';
-
-EmbeddedSearch.storyName = 'Embedded Search';

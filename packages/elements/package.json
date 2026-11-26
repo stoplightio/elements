@@ -57,33 +57,33 @@
     ]
   },
   "dependencies": {
-    "@scarf/scarf": "^1.4.0",
+    "@scarf/scarf": "1.4.0",
     "@stoplight/elements-core": "~9.0.29",
-    "@stoplight/http-spec": "^7.1.0",
-    "@stoplight/json": "^3.21.7",
-    "@stoplight/mosaic": "^1.53.6",
-    "@stoplight/types": "^14.1.1",
-    "@stoplight/yaml": "^4.3.0",
-    "@tanstack/react-query": "^5.107.1",
-    "classnames": "^2.2.6",
-    "file-saver": "^2.0.5",
-    "lodash": "^4.17.21",
-    "react-router": "^8.5.1"
+    "@stoplight/http-spec": "7.1.0",
+    "@stoplight/json": "3.21.7",
+    "@stoplight/mosaic": "1.53.6",
+    "@stoplight/types": "14.1.1",
+    "@stoplight/yaml": "4.3.0",
+    "@tanstack/react-query": "5.108.4",
+    "classnames": "2.5.1",
+    "file-saver": "2.0.5",
+    "lodash": "4.18.1",
+    "react-router": "8.5.3"
   },
   "devDependencies": {
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^7.0.1",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^14.6.1",
-    "@types/file-saver": "^2.0.5",
-    "@types/json-schema": "^7.0.11",
-    "@types/lodash": "^4.14.181",
-    "@types/react": "19.3.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/file-saver": "2.0.7",
+    "@types/json-schema": "7.0.15",
+    "@types/lodash": "4.17.27",
+    "@types/react": "19.3.03",
     "@types/react-dom": "19.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "storybook": "10.6.6"
+    "storybook": "10.6.9"
   },
   "publishConfig": {
     "directory": "dist"

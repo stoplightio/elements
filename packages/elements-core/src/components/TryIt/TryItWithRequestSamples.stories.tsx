@@ -15,7 +15,6 @@ export const WithParameters = Template.bind({});
 WithParameters.args = {
   httpOperation: putTodosOperation,
 };
-WithParameters.storyName = 'With Parameters';
 
 export const WithVariables = Template.bind({});
 WithVariables.args = {
@@ -28,4 +27,3 @@ WithoutTryItPanel.args = {
   hideTryIt: true,
   httpOperation: operationWithUrlVariables,
 };
-WithoutTryItPanel.storyName = 'Without Try It Panel';
