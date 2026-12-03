@@ -51,7 +51,6 @@ jobs:
           use-local-elements.sh
           package.json
           package-lock.json
-          lerna.json
   build-docs:
     runs-on: ubuntu-latest
     container:

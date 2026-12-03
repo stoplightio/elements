@@ -1,4 +1,4 @@
-// Publishes the packages whose version is not on npm yet (`lerna publish from-package`), under a dist-tag that follows
+// Publishes the packages whose version is not on npm yet (`npm publish`), under a dist-tag that follows
 // from the versions: a prerelease version (10.0.0-next.0) is published as `next`, and never as `latest`, so that
 // `npm install @stoplight/elements` doesn't pick it up. Run by the release job when a commit lands on `main`.
 //
@@ -10,9 +10,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const dryRun = process.argv.includes('--dry-run');
-const packages = ['elements', 'elements-core', 'elements-dev-portal'].map(dir => {
+const packages = ['elements-core', 'elements', 'elements-dev-portal'].map(dir => {
   const { name, version } = JSON.parse(readFileSync(resolve('packages', dir, 'package.json'), 'utf-8'));
-  return { name, version };
+  return { name, version, dir };
 });
 
 const isPublished = ({ name, version }) => {
@@ -48,19 +48,24 @@ console.log(`Publishing ${unpublished.map(p => `${p.name}@${p.version}`).join(',
 
 if (dryRun) process.exit(0);
 
-execFileSync(
-  'npx',
-  [
-    'lerna',
-    'publish',
-    'from-package',
-    '--yes',
-    '--dist-tag',
-    distTag,
-    '--registry',
-    'https://registry.npmjs.org',
-    '--loglevel',
-    'silly',
-  ],
-  { stdio: 'inherit' },
-);
+// Lerna used to run the root `prepublishOnly` (a build) and to publish `publishConfig.directory`. `npm publish` does
+// neither, so build here and publish each `dist/` (made by `scripts/prepare-dist.mjs`) in dependency order: `elements`
+// and `elements-dev-portal` depend on `elements-core`, so it goes first.
+execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
+
+for (const { dir } of unpublished) {
+  execFileSync(
+    'npm',
+    [
+      'publish',
+      resolve('packages', dir, 'dist'),
+      '--tag',
+      distTag,
+      '--access',
+      'public',
+      '--registry',
+      'https://registry.npmjs.org',
+    ],
+    { stdio: 'inherit' },
+  );
+}
