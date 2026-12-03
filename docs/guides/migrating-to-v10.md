@@ -165,7 +165,7 @@ Elements ships ES2020. If your bundler transpiles `node_modules` for older brows
 
 React Router 6 does not have a fix for [CVE-2026-53669](https://github.com/advisories/GHSA-wrjc-x8rr-h8h6) (open redirect via backslash in `<Link>` and `useNavigate`, affecting React Router 6.0.0 up to 7.17.x), and the fix is only available from 7.18.0. Moving to Elements 10 removes React Router 6 from your dependency tree.
 
-`npm audit` still reports four findings, all through `@stoplight/http-spec` → `postman-collection`: [GHSA-qxc2-j82w-r537](https://github.com/advisories/GHSA-qxc2-j82w-r537) in `@faker-js/faker` and [GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq) in `uuid`, plus the two packages that depend on them. Elements only imports the OpenAPI parts of `http-spec` (`@stoplight/http-spec/oas` and `/hash`), never its `postman` entry point, and none of the Elements bundles contain `postman-collection`, `faker` or `uuid` from that tree.
+`npm audit` still reports findings that all come through `@stoplight/http-spec` → `postman-collection`: [GHSA-qxc2-j82w-r537](https://github.com/advisories/GHSA-qxc2-j82w-r537) in `@faker-js/faker`, [GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq) in `uuid`, and [GHSA-r5fr-rjxr-66jc](https://github.com/advisories/GHSA-r5fr-rjxr-66jc) and [GHSA-xxjr-mmjv-4gpg](https://github.com/advisories/GHSA-xxjr-mmjv-4gpg) in the copy of `lodash` that `postman-collection` installs for itself, plus the packages that depend on them. Elements only imports the OpenAPI parts of `http-spec` (`@stoplight/http-spec/oas` and `/hash`), never its `postman` entry point, and none of the Elements bundles contain `postman-collection`, `faker`, `uuid` or that copy of `lodash`.
 
 ## What did not change
 
