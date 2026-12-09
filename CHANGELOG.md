@@ -74,8 +74,10 @@ you need to do.
 
 - Tests run with Vitest instead of Jest, and the end-to-end tests with Playwright instead of Cypress.
 - Dependencies are installed with npm instead of Yarn.
+- The monorepo uses npm workspaces instead of Lerna. Versions are bumped with `npm run bump` (`scripts/version.mjs`)
+  and packages are published with `npm run release` (`scripts/release.mjs`).
 - Packages, web components, Storybook (10) and the demo are built with Vite. webpack and `@stoplight/scripts` are gone.
-- ESLint 9 (flat config), Prettier 3, TypeScript 6 and Lerna 10.
+- ESLint 9 (flat config), Prettier 3 and TypeScript 6.
 - Continuous integration runs on GitHub Actions only.
 - `npm run e2e:baseline` and `npm run e2e:visual-compat` check that a build behaves and looks the same as a published
   version, see [CONTRIBUTING.md](CONTRIBUTING.md).
