@@ -16,12 +16,11 @@ export const AdditionalInfo: React.FC<AdditionalInfoProps> = ({ id, termsOfServi
   const { nodeHasChanged } = useOptionsCtx();
   const hasChanged = nodeHasChanged?.({ nodeId: id, attr: ['termsOfService', 'contact', 'license'] });
 
-  const contactLink =
-    contact?.name && contact?.url
-      ? `[Contact ${contact.name}](${contact.url})`
-      : contact?.email
-        ? `[Contact ${contact.name || contact.email}](mailto:${contact.email})`
-        : '';
+  const contactLink = contact?.email
+    ? `[Contact ${contact.name || contact.email}](mailto:${contact.email})`
+    : contact?.url
+      ? `[Contact ${contact.name || contact.url}](${contact.url})`
+      : '';
 
   //use spdx to look up url for license identifier if available
   // The licenseUrl is determined based on the mutual exclusivity of the `url` and `identifier` fields.
