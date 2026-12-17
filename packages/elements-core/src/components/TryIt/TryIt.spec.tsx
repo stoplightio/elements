@@ -1403,7 +1403,10 @@ describe('TryIt', () => {
 
         const expectedDigestContent = `Digest username="Mufasa", realm="testrealm@host.com", nonce="dcd98b7102dd2f0e8b11d0f600bfb0c093", uri="/dir/index.html", qop=auth, nc=00000001, cnonce="0a4f113b", response="6629fae49393a05397450978507c4ef1", opaque="5ccc069c403ebaf9f0171e9517f40e41"`;
 
-        await userEvent.type(authInput, digestContent);
+        // Paste instead of typing: user-event v14 dispatches a full key event sequence per character,
+        // and 350+ characters of per-keystroke re-renders exceed the test timeout on CI runners.
+        await userEvent.click(authInput);
+        await userEvent.paste(digestContent);
 
         const todoIdField = screen.getByLabelText('todoId');
         await userEvent.type(todoIdField, '123');
