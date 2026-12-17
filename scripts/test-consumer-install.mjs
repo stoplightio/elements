@@ -93,6 +93,7 @@ try {
     result?.consoleErrors.length === 0,
     `no console errors${result?.consoleErrors.length ? `: ${result.consoleErrors[0]}` : ''}`,
   );
+  for (const warning of result?.nodeWarnings ?? []) console.log(`  note  Node warning: ${warning}`);
   if (!result) console.log(output.split('\n').slice(-8).join('\n'));
 } finally {
   if (keep) console.log(`Kept ${work}`);

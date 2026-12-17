@@ -37,7 +37,16 @@ globalThis.IntersectionObserver = class {
 Element.prototype.scrollTo = () => {};
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-const result = { imported: false, rendered: false, consoleErrors: [], resizeObservers: 0 };
+const result = { imported: false, rendered: false, consoleErrors: [], nodeWarnings: [], resizeObservers: 0 };
+
+// Node prints process warnings (deprecations, for example DEP0169 from a dependency that still calls
+// `url.parse()`) through `console.error`, on a later tick of the event loop. Whether such a line lands inside
+// the window where `console.error` is collected below depends on timing, so it must not count as a console
+// error of the rendered component. The warnings are reported separately instead.
+process.on('warning', warning => {
+  result.nodeWarnings.push(`${warning.code ? `[${warning.code}] ` : ''}${warning.message}`.slice(0, 200));
+});
+const isNodeWarning = text => /^\(node:\d+\) /.test(text);
 try {
   const { act, createElement } = await import('react');
   const { createRoot } = await import('react-dom/client');
@@ -67,7 +76,10 @@ try {
   };
 
   const container = document.getElementById('root');
-  console.error = (...args) => result.consoleErrors.push(String(args[0]).slice(0, 200));
+  console.error = (...args) => {
+    const text = String(args[0]);
+    if (!isNodeWarning(text)) result.consoleErrors.push(text.slice(0, 200));
+  };
 
   await act(async () => {
     createRoot(container).render(createElement(API, { apiDescriptionDocument: description, router: 'memory' }));
