@@ -65,10 +65,10 @@
     "@stoplight/mosaic": "1.53.6",
     "@stoplight/path": "2.0.1",
     "@stoplight/types": "14.1.1",
-    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-query": "^5.108.4",
     "classnames": "2.5.1",
     "lodash": "4.18.1",
-    "react-router": "8.5.3",
+    "react-router": "^8.5.3",
     "use-debounce": "10.1.1"
   },
   "devDependencies": {
