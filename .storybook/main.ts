@@ -26,7 +26,9 @@ const config: StorybookConfig = {
         },
       ],
       resolve: {
-        // `@stoplight/elements-core` and friends resolve to their sources, see `paths` in the root tsconfig.json
+        // `@stoplight/elements-core` and friends resolve to their sources, see `paths` in the root tsconfig.json.
+        // Vite applies them to TypeScript importers only: a .js/.jsx file that imports one of the packages gets its
+        // `dist` instead, which a fresh checkout doesn't have.
         tsconfigPaths: true,
       },
       define: {
