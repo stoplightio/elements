@@ -6,6 +6,7 @@ import { LinkHeading } from '../components/LinkHeading';
 import { MarkdownComponentsProvider } from '../components/MarkdownViewer/CustomComponents/Provider';
 import { ReactRouterMarkdownLink } from '../components/MarkdownViewer/CustomComponents/ReactRouterLink';
 import { ScrollToHashElement } from '../components/MarkdownViewer/CustomComponents/ScrollToHashElement';
+import { RecordNavigationCommits } from '../context/NavigationCommit';
 import { RouterTypeContext } from '../context/RouterType';
 import { useRouter } from '../hooks/useRouter';
 import { RoutingProps } from '../types';
@@ -25,19 +26,21 @@ const InternalRoutes = ({ children }: { children: React.ReactNode }): React.JSX.
   // link to the current page: from `/api/operations/a` a link to `operations/b` would lead to
   // `/api/operations/a/operations/b` instead of `/api/operations/b`.
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <MarkdownComponentsProvider value={components}>
-            <ScrollToHashElement />
-            {children}
-          </MarkdownComponentsProvider>
-        }
-      >
-        <Route path="*" element={null} />
-      </Route>
-    </Routes>
+    <RecordNavigationCommits>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <MarkdownComponentsProvider value={components}>
+              <ScrollToHashElement />
+              {children}
+            </MarkdownComponentsProvider>
+          }
+        >
+          <Route path="*" element={null} />
+        </Route>
+      </Routes>
+    </RecordNavigationCommits>
   );
 };
 

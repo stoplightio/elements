@@ -20,6 +20,7 @@ export { ReactRouterMarkdownLink } from './components/MarkdownViewer/CustomCompo
 export { ScrollToHashElement } from './components/MarkdownViewer/CustomComponents/ScrollToHashElement';
 export { NonIdealState } from './components/NonIdealState';
 export { PoweredByLink } from './components/PoweredByLink';
+export { Redirect } from './components/Redirect';
 export { TableOfContents } from './components/TableOfContents';
 export {
   type CustomLinkComponent,
@@ -33,6 +34,7 @@ export { TryIt, type TryItProps, TryItWithRequestSamples, type TryItWithRequestS
 export { HttpMethodColors, NodeTypeColors, NodeTypeIconDefs, NodeTypePrettyName } from './constants';
 export { MockingProvider } from './containers/MockingProvider';
 export { InlineRefResolverProvider } from './context/InlineRefResolver';
+export { RecordNavigationCommits } from './context/NavigationCommit';
 export { ElementsOptionsProvider } from './context/Options';
 export { PersistenceContextProvider, withPersistenceBoundary } from './context/Persistence';
 export { RouterTypeContext } from './context/RouterType';

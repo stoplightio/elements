@@ -6,6 +6,7 @@ import {
   Logo,
   ParsedDocs,
   PoweredByLink,
+  Redirect,
   resolveRelativeLink,
   SidebarLayout,
   TableOfContents,
@@ -14,7 +15,7 @@ import {
 import { Flex, Heading } from '@stoplight/mosaic';
 import { NodeType } from '@stoplight/types';
 import * as React from 'react';
-import { Link, Navigate, useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 import { ServiceNode } from '../../utils/oas/types';
 import { computeAPITree, findFirstNodeSlug, isInternal, resolveRelativePath } from './utils';
@@ -84,12 +85,12 @@ export const APIWithSidebarLayout: React.FC<SidebarLayoutProps> = ({
     const firstSlug = findFirstNodeSlug(tree);
 
     if (firstSlug) {
-      return <Navigate to={resolveRelativeLink(firstSlug)} replace />;
+      return <Redirect to={resolveRelativeLink(firstSlug)} replace />;
     }
   }
 
   if (hideInternal && node && isInternal(node)) {
-    return <Navigate to="." replace />;
+    return <Redirect to="." replace />;
   }
 
   const sidebar = (
