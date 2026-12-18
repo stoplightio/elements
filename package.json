@@ -10,7 +10,7 @@
   },
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=22.22.0"
+    "node": ">=22.22.3"
   },
   "workspaces": [
     "demo",
@@ -51,7 +51,7 @@
     "vitest-fetch-mock": "0.4.5"
   },
   "overrides": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.4",
     "glob@^13": "^14.0.4"
   },
   "scripts": {

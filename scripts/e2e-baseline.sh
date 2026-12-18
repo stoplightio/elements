@@ -27,18 +27,27 @@ mkdir -p examples-dev
 cp -a "examples/$example" examples-dev
 
 cd "examples-dev/$example"
-npx json -I -f package.json -e "this.dependencies[\"@stoplight/elements\"]=\"$elements\""
-npx json -I -f package.json -e "this.dependencies[\"@stoplight/elements-dev-portal\"]=\"$devPortal\""
+# Edits package.json in place: the first argument is JavaScript that receives the manifest as `pkg`.
+edit_manifest() {
+  node -e '
+    const fs = require("node:fs");
+    const pkg = JSON.parse(fs.readFileSync("package.json", "utf-8"));
+    new Function("pkg", process.argv[1])(pkg);
+    fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+  ' "$1"
+}
+edit_manifest "pkg.dependencies['@stoplight/elements'] = '$elements';"
+edit_manifest "pkg.dependencies['@stoplight/elements-dev-portal'] = '$devPortal';"
 if [ "$react" = "18" ]; then
   [ "$example" = "react-vite" ] || { echo "REACT=18 only applies to the react-vite example" >&2; exit 2; }
-  npx json -I -f package.json -e '
-    this.dependencies.react = "^18.3.1";
-    this.dependencies["react-dom"] = "^18.3.1";
-    this.devDependencies["@types/react"] = "^18.3.0";
-    this.devDependencies["@types/react-dom"] = "^18.3.0";
-    delete this.dependencies["react-router"];
-    this.dependencies["react-router-dom"] = "^6.30.0";
-    delete this.overrides;
+  edit_manifest '
+    pkg.dependencies.react = "^18.3.1";
+    pkg.dependencies["react-dom"] = "^18.3.1";
+    pkg.devDependencies["@types/react"] = "^18.3.0";
+    pkg.devDependencies["@types/react-dom"] = "^18.3.0";
+    delete pkg.dependencies["react-router"];
+    pkg.dependencies["react-router-dom"] = "^6.30.0";
+    delete pkg.overrides;
   '
   sed -i.bak "s#from 'react-router'#from 'react-router-dom'#" src/App.tsx src/components/*.tsx
   find src -name '*.bak' -delete

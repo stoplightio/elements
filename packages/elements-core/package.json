@@ -91,12 +91,12 @@
     "@types/json-schema": "7.0.15",
     "@types/lodash": "4.17.27",
     "@types/prop-types": "15.7.15",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@types/urijs": "1.19.26",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "storybook": "10.6.6"
+    "storybook": "10.6.9"
   },
   "publishConfig": {
     "directory": "dist"

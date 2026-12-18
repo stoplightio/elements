@@ -1,5 +1,5 @@
-// Bumps the version of one or more packages, updates the ranges other packages use for them, refreshes the lockfile
-// and commits. Replaces `lerna version`. Nothing is pushed or tagged.
+// Bumps the version of one or more packages, updates the ranges the other packages and the demo use for them,
+// refreshes the lockfile and commits. Replaces `lerna version`. Nothing is pushed or tagged.
 //
 //   node scripts/version.mjs [--preid next] <package>=<bump> [<package>=<bump> ...]
 //
@@ -33,6 +33,10 @@ const run = (cmd, cmdArgs) => execFileSync(cmd, cmdArgs, { encoding: 'utf-8', st
 const manifest = dir => resolve('packages', dir, 'package.json');
 const read = dir => JSON.parse(readFileSync(manifest(dir), 'utf-8'));
 
+// The workspaces that depend on the packages: the packages themselves, and the demo. A range that stops matching the
+// workspace version would make npm install the published package instead.
+const dependents = [...dirs.map(dir => manifest(dir)), resolve('demo', 'package.json')];
+
 const released = [];
 for (const [dir, bump] of bumps) {
   const preidArgs = preid ? ['--preid', preid] : [];
@@ -42,9 +46,9 @@ for (const [dir, bump] of bumps) {
   console.log(`${name} ${version}`);
 }
 
-// Point the other packages at the new versions, keeping the prefix (~, ^ or none) they use.
-for (const dir of dirs) {
-  const pkg = read(dir);
+// Point the dependents at the new versions, keeping the prefix (~, ^ or none) they use.
+for (const file of dependents) {
+  const pkg = JSON.parse(readFileSync(file, 'utf-8'));
   let changed = false;
   for (const field of ['dependencies', 'devDependencies', 'peerDependencies']) {
     for (const { name, version } of released) {
@@ -55,10 +59,10 @@ for (const dir of dirs) {
       changed = true;
     }
   }
-  if (changed) writeFileSync(manifest(dir), `${JSON.stringify(pkg, null, 2)}\n`);
+  if (changed) writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`);
 }
 
 run('npm', ['install', '--package-lock-only', '--ignore-scripts']);
-run('git', ['add', 'package-lock.json', ...dirs.map(dir => `packages/${dir}/package.json`)]);
+run('git', ['add', 'package-lock.json', ...dependents]);
 run('git', ['commit', '-m', `chore(release): publish\n\n${released.map(r => ` - ${r.name}@${r.version}`).join('\n')}`]);
 console.log('Committed. Run `node scripts/release.mjs --dry-run` to check what will be published.');

@@ -121,6 +121,10 @@ Don't override `use-resize-observer` to version 10. It no longer has a default e
 
 `router: 'static'` works as before. Elements uses `StaticRouter` from `react-router` internally, and your server needs Node 22.22 or later.
 
+On Node 24 the server prints Node's `DEP0169` deprecation warning (`url.parse()` behavior is not standardized) once
+per process. It comes from `@stoplight/json-schema-ref-parser`, a dependency of `@stoplight/elements-core` that has no
+newer release yet. The warning is harmless; silence it with `node --no-deprecation` if it gets in the way.
+
 ### TypeScript
 
 - `@types/react` 19 removed the implicit `children` prop and the global `JSX` namespace. If your own components wrap Elements, make sure they declare `children` explicitly and use `React.JSX`.

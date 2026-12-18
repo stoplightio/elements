@@ -26,6 +26,12 @@ const fields = [
 
 const distPkg = Object.fromEntries(fields.filter(field => field in pkg).map(field => [field, pkg[field]]));
 
+// `dist/` mirrors `src/` without the `src/` folder, so `src/web-components/**` in the source manifest is
+// `web-components/**` in the published one.
+if (Array.isArray(distPkg.sideEffects)) {
+  distPkg.sideEffects = distPkg.sideEffects.map(pattern => pattern.replace(/^src\//, ''));
+}
+
 // The packages are ESM-only. `main`, `module` and `types` are for tools that don't read `exports`.
 Object.assign(distPkg, {
   type: 'module',

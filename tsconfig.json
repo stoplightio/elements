@@ -4,6 +4,8 @@
     "module": "esnext",
     "lib": ["es2021", "dom"],
     "moduleResolution": "bundler",
+    // `@stoplight/markdown-viewer` and `@stoplight/json-schema-viewer` only expose their types under the `require`
+    // condition; without it tsc reports TS7016 for both.
     "customConditions": ["require"],
     "types": ["node", "vitest/globals", "@testing-library/jest-dom/vitest"],
     "jsx": "react-jsx",

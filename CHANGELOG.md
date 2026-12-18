@@ -49,6 +49,13 @@ you need to do.
   mentioned in a comment at the top of the bundle they belong to.
 - `@stoplight/elements-dev-portal` and `@stoplight/elements-core` use jotai 3 and TanStack Query 5.
 
+### Known issues
+
+- On Node.js 24, server-side rendering prints Node's `DEP0169` deprecation warning (`url.parse()` behavior is not
+  standardized) once per process. It comes from `@stoplight/json-schema-ref-parser` 10.0.0, a dependency of
+  `@stoplight/elements-core`, which has no newer release yet. The warning is harmless and can be silenced with
+  `node --no-deprecation` or by filtering `process.on('warning')` for `DEP0169`.
+
 ### Security
 
 - Fixes [CVE-2026-53669](https://github.com/advisories/GHSA-wrjc-x8rr-h8h6) (open redirect through a backslash in
