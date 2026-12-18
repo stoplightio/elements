@@ -1,5 +1,4 @@
-import { Meta, Story } from '@storybook/react';
-import * as React from 'react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 
 import { RequestSamples, RequestSamplesProps } from './RequestSamples';
 
@@ -8,7 +7,7 @@ export default {
   component: RequestSamples,
 } as Meta<RequestSamplesProps>;
 
-const Template: Story<RequestSamplesProps> = args => <RequestSamples {...args} />;
+const Template: StoryFn<RequestSamplesProps> = args => <RequestSamples {...args} />;
 
 export const HoistedStory = Template.bind({});
 

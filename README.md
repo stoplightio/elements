@@ -1,8 +1,8 @@
 [![Elements - OpenAPI Powered API Documentation](docs/images/readme-header.svg)][elements_landing_page]
 
 [![Storybook](https://cdn.jsdelivr.net/gh/storybookjs/brand@master/badge/badge-storybook.svg)](https://stoplight-elements.netlify.app)
-[![CircleCI][circle_ci_image]][circle_ci]
-[![NPM Downloads][circle_ci_image]][npm]
+[![CI][github_actions_image]][github_actions]
+[![NPM Downloads][npm_image]][npm]
 [![Stoplight Forest](https://img.shields.io/ecologi/trees/stoplightinc)][stoplight_forest]
 
 Beautiful API documentation powered by OpenAPI and Markdown. Use these UI components to create API reference documentation, or more complete documentation with Markdown articles covering tutorials, how-to guides, etc.
@@ -12,6 +12,8 @@ Available as React Components, or Web Components, you can use Elements all toget
 # Overview
 
 - [Overview](#overview)
+  - [✅ Requirements](#-requirements)
+  - [⬆️ Upgrading](#️-upgrading)
   - [📖 Community](#-community)
   - [👁️🗨 ️️Examples](#️-️️examples)
   - [🏁 Usage](#-usage)
@@ -24,6 +26,22 @@ Available as React Components, or Web Components, you can use Elements all toget
   - [👏 Contributing](#-contributing)
   - [🎉 Thanks](#-thanks)
   - [🌲 Sponsor Elements by Planting a Tree](#-sponsor-elements-by-planting-a-tree)
+
+## ✅ Requirements
+
+- **React Components**: React and React DOM 19.2.7 or later. If your app has its own router and you want Elements to use
+  it, that has to be [React Router](https://reactrouter.com) 8.
+- **Web Components**: no framework, they come with everything they need. Browsers that support ES2020 (Chrome and Edge
+  80, Firefox 74, Safari 13.1 and later). The tests run in current Chromium, Firefox and WebKit; the older versions are
+  the ones that support the syntax, and are not tested.
+- **Build tooling and server-side rendering**: Node.js 22.22 or later (React Router 8 sets it as `engines`).
+
+Need to stay on an older React? Use `@stoplight/elements` 9.x and `@stoplight/elements-dev-portal` 3.x.
+
+## ⬆️ Upgrading
+
+Upgrading from `@stoplight/elements` 9 or `@stoplight/elements-dev-portal` 3? Read the
+[migration guide](docs/guides/migrating-to-v10.md). The [changelog](CHANGELOG.md) lists what changed in each release.
 
 ## 📖 Community
 
@@ -40,8 +58,8 @@ Stoplight Elements comes with a few example integration projects, showing you ho
 To run the **react-vite**, **angular** and **static-html** examples yourself:
 1. Clone this repo.
 2. Go to `examples` folder and open an example, e.g.: `examples/angular`.
-3. Run `yarn` to install all dependencies.
-4. Run `yarn start` to run the example (for **static-html** run `yarn serve` instead).
+3. Run `npm install` to install all dependencies.
+4. Run `npm start` to run the example (for **static-html** run `npm run serve` instead).
 
 > **Note:** for the **bootstrap** example just go straight to its directory and open the HTML files in a browser.
 
@@ -165,8 +183,8 @@ If you would like to thank us for creating Elements, we ask that you [**buy the 
 [contributing]: CONTRIBUTING.md
 [download-release]: https://github.com/stoplightio/elements/releases/latest
 [elements_landing_page]: https://elements-demo.stoplight.io?utm_source=github&utm_medium=elements&utm_campaign=readme
-[circle_ci]: https://circleci.com/gh/stoplightio/elements
-[circle_ci_image]: https://img.shields.io/circleci/build/github/stoplightio/elements/main
+[github_actions]: https://github.com/stoplightio/elements/actions/workflows/test-and-release.yml
+[github_actions_image]: https://github.com/stoplightio/elements/actions/workflows/test-and-release.yml/badge.svg?branch=main
 [npm]: https://www.npmjs.com/package/@stoplight/elements
 [npm_image]: https://img.shields.io/npm/dw/@stoplight/elements?color=blue
 [stoplight_forest]: https://ecologi.com/stoplightinc

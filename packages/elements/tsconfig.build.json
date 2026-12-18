@@ -4,12 +4,19 @@
     "src"
   ],
   "exclude": [
-    "**/__*__/**"
+    "**/__*__/**",
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "**/*.test.ts",
+    "**/*.test.tsx"
   ],
   "compilerOptions": {
-    "baseUrl": "./",
     "outDir": "dist",
-    "moduleResolution": "node",
+    "rootDir": "./src",
+    "moduleResolution": "bundler",
+    // `@stoplight/markdown-viewer` and `@stoplight/json-schema-viewer` only expose their types under the `require`
+    // condition; without it tsc reports TS7016 for both.
+    "customConditions": ["require"],
     "paths": {
       "@stoplight/elements-core": ["../elements-core/dist"],
       "@stoplight/elements-core/*": ["../elements-core/dist/*"],

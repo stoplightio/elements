@@ -141,7 +141,7 @@ export const TryIt: React.FC<TryItProps> = ({
 
   const getValues = () =>
     Object.keys(bodyParameterValues)
-      .filter(param => !isAllowedEmptyValues[param] ?? true)
+      .filter(param => !isAllowedEmptyValues[param])
       .reduce<BodyParameterValues>((previousValue, currentValue) => {
         previousValue[currentValue] = bodyParameterValues[currentValue];
         return previousValue;
@@ -172,8 +172,8 @@ export const TryIt: React.FC<TryItProps> = ({
         bodyInput: formDataState.isFormDataBody
           ? getValues()
           : formDataState.isBinaryBody
-          ? getBinaryValue()
-          : textRequestBody,
+            ? getBinaryValue()
+            : textRequestBody,
         auth: operationAuthValue,
         ...(isMockingEnabled && { mockData: getMockData(mockUrl, httpOperation, mockingOptions) }),
         chosenServer,
@@ -226,8 +226,8 @@ export const TryIt: React.FC<TryItProps> = ({
         bodyInput: formDataState.isFormDataBody
           ? getValues()
           : formDataState.isBinaryBody
-          ? getBinaryValue()
-          : textRequestBody,
+            ? getBinaryValue()
+            : textRequestBody,
         mockData,
         auth: operationAuthValue,
         chosenServer,

@@ -1,5 +1,4 @@
-import { Meta, Story } from '@storybook/react';
-import * as React from 'react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 
 import { httpOperation as putTodosOperation } from '../../__fixtures__/operations/put-todos';
 import { operationWithUrlVariables } from '../../__fixtures__/operations/with-url-variables';
@@ -10,13 +9,12 @@ export default {
   component: TryItWithRequestSamples,
 } as Meta<TryItWithRequestSamplesProps>;
 
-const Template: Story<TryItWithRequestSamplesProps> = args => <TryItWithRequestSamples {...args} />;
+const Template: StoryFn<TryItWithRequestSamplesProps> = args => <TryItWithRequestSamples {...args} />;
 
 export const WithParameters = Template.bind({});
 WithParameters.args = {
   httpOperation: putTodosOperation,
 };
-WithParameters.storyName = 'With Parameters';
 
 export const WithVariables = Template.bind({});
 WithVariables.args = {
@@ -29,4 +27,3 @@ WithoutTryItPanel.args = {
   hideTryIt: true,
   httpOperation: operationWithUrlVariables,
 };
-WithoutTryItPanel.storyName = 'Without Try It Panel';

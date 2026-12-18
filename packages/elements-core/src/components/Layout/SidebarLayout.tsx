@@ -1,6 +1,6 @@
 import { Box, Flex } from '@stoplight/mosaic';
 import * as React from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 type SidebarLayoutProps = {
   sidebar: React.ReactNode;
@@ -85,7 +85,7 @@ function useResizer(sidebarWidth: number): [SidebarRef, SidebarWidth, StartResiz
   }, []);
 
   const resize = React.useCallback(
-    mouseMoveEvent => {
+    (mouseMoveEvent: MouseEvent) => {
       if (isResizing) {
         const value = mouseMoveEvent.clientX - sidebarRef.current!.getBoundingClientRect().left;
         setCurrentSidebarWidth(Math.min(Math.max(SIDEBAR_MIN_WIDTH, value), SIDEBAR_MAX_WIDTH));

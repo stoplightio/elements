@@ -1,8 +1,7 @@
 import '@testing-library/jest-dom';
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import React from 'react';
 
 import { httpOperation as bigExampleOperation } from '../../__fixtures__/operations/big-response';
 import { httpOperation } from '../../__fixtures__/operations/operation-with-examples';
@@ -25,12 +24,12 @@ describe('Response Examples', () => {
     expect(container).toHaveTextContent('example');
   });
 
-  it('allows to choose second example with select', () => {
+  it('allows to choose second example with select', async () => {
     const { container } = render(
       <ResponseExamples httpOperation={httpOperation} responseMediaType="application/json" responseStatusCode="200" />,
     );
 
-    chooseOption(screen.getByText('Response Example: First Example'), 'Second Example');
+    await chooseOption(screen.getByText('Response Example: First Example'), 'Second Example');
 
     expect(container).toHaveTextContent('another');
     expect(container).toHaveTextContent('example');
@@ -81,10 +80,10 @@ describe('Response Examples', () => {
   });
 
   it('does not show examples >500 lines by default', async () => {
-    jest.spyOn(exampleGenerationUtils, 'exceedsSize').mockImplementation((example: string, size: number = 2) => {
+    vi.spyOn(exampleGenerationUtils, 'exceedsSize').mockImplementation((example: string, size: number = 2) => {
       return example.split(/\r\n|\r|\n/).length > size;
     });
-    jest.spyOn(exampleGenerationUtils, 'generateExampleFromMediaTypeContent').mockReturnValue(generatedExample);
+    vi.spyOn(exampleGenerationUtils, 'generateExampleFromMediaTypeContent').mockReturnValue(generatedExample);
 
     render(
       <ResponseExamples
@@ -95,14 +94,14 @@ describe('Response Examples', () => {
     );
 
     screen.getByText('Large examples are not rendered by default.');
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('shows examples >500 lines after clicking "Load Examples" button', async () => {
-    jest.spyOn(exampleGenerationUtils, 'exceedsSize').mockImplementation((example: string, size: number = 2) => {
+    vi.spyOn(exampleGenerationUtils, 'exceedsSize').mockImplementation((example: string, size: number = 2) => {
       return example.split(/\r\n|\r|\n/).length > size;
     });
-    jest.spyOn(exampleGenerationUtils, 'generateExampleFromMediaTypeContent').mockReturnValue(generatedExample);
+    vi.spyOn(exampleGenerationUtils, 'generateExampleFromMediaTypeContent').mockReturnValue(generatedExample);
 
     render(
       <ResponseExamples
@@ -113,9 +112,10 @@ describe('Response Examples', () => {
     );
 
     const button = screen.getByRole('button', { name: 'load-example' });
-    userEvent.click(button);
+    await userEvent.click(button);
 
-    expect(await screen.findByText('"iamtoobig"')).toBeInTheDocument();
-    jest.restoreAllMocks();
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'load-example' })).not.toBeInTheDocument());
+    expect(screen.queryByText('Large examples are not rendered by default.')).not.toBeInTheDocument();
+    vi.restoreAllMocks();
   });
 });

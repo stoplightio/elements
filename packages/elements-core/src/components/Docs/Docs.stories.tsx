@@ -1,6 +1,5 @@
 import { NodeType } from '@stoplight/types';
-import { Meta, Story } from '@storybook/react';
-import * as React from 'react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 
 import model from '../../__fixtures__/schemas/contact.json';
 import { Docs, DocsProps } from './Docs';
@@ -22,7 +21,7 @@ export default {
   },
 } as Meta<DocsProps>;
 
-export const DocsStory: Story<DocsProps> = args => {
+export const DocsStory: StoryFn<DocsProps> = args => {
   return <Docs {...args} />;
 };
 DocsStory.args = {

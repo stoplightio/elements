@@ -19,8 +19,8 @@ export const AdditionalInfo: React.FC<AdditionalInfoProps> = ({ id, termsOfServi
   const contactLink = contact?.email
     ? `[Contact ${contact.name || contact.email}](mailto:${contact.email})`
     : contact?.url
-    ? `[Contact ${contact.name || contact.url}](${contact.url})`
-    : '';
+      ? `[Contact ${contact.name || contact.url}](${contact.url})`
+      : '';
 
   //use spdx to look up url for license identifier if available
   // The licenseUrl is determined based on the mutual exclusivity of the `url` and `identifier` fields.
@@ -31,15 +31,15 @@ export const AdditionalInfo: React.FC<AdditionalInfoProps> = ({ id, termsOfServi
   const licenseUrl = license?.url
     ? license?.url
     : license?.identifier
-    ? `https://spdx.org/licenses/${license?.identifier}.html`
-    : undefined;
+      ? `https://spdx.org/licenses/${license?.identifier}.html`
+      : undefined;
 
   const licenseLink =
     license?.name && licenseUrl
       ? `[${license.name}](${licenseUrl})`
       : license?.identifier && licenseUrl
-      ? `[${license?.identifier}](${licenseUrl})`
-      : '';
+        ? `[${license?.identifier}](${licenseUrl})`
+        : '';
   const tosLink = termsOfService ? `[Terms of Service](${termsOfService})` : '';
 
   return contactLink || licenseLink || tosLink ? (

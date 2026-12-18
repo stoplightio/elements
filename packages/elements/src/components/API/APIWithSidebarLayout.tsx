@@ -2,19 +2,20 @@ import {
   type CustomLinkComponent,
   ElementsOptionsProvider,
   ExportButtonProps,
+  type ExtensionAddonRenderer,
   Logo,
   ParsedDocs,
   PoweredByLink,
+  Redirect,
   resolveRelativeLink,
   SidebarLayout,
   TableOfContents,
   TableOfContentsItem,
 } from '@stoplight/elements-core';
-import { ExtensionAddonRenderer } from '@stoplight/elements-core/components/Docs';
 import { Flex, Heading } from '@stoplight/mosaic';
 import { NodeType } from '@stoplight/types';
 import * as React from 'react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 
 import { ServiceNode } from '../../utils/oas/types';
 import { computeAPITree, findFirstNodeSlug, isInternal, resolveRelativePath } from './utils';
@@ -84,12 +85,12 @@ export const APIWithSidebarLayout: React.FC<SidebarLayoutProps> = ({
     const firstSlug = findFirstNodeSlug(tree);
 
     if (firstSlug) {
-      return <Navigate to={resolveRelativeLink(firstSlug)} replace />;
+      return <Redirect to={resolveRelativeLink(firstSlug)} replace />;
     }
   }
 
   if (hideInternal && node && isInternal(node)) {
-    return <Navigate to="." replace />;
+    return <Redirect to="." replace />;
   }
 
   const sidebar = (
@@ -121,7 +122,7 @@ export const APIWithSidebarLayout: React.FC<SidebarLayoutProps> = ({
 type SidebarProps = {
   serviceNode: ServiceNode;
   logo?: string;
-  container: React.RefObject<HTMLElement>;
+  container: React.RefObject<HTMLElement | null>;
   pathname: string;
   tree: TableOfContentsItem[];
 };

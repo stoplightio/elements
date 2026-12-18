@@ -1,5 +1,4 @@
-import { Story } from '@storybook/react';
-import * as React from 'react';
+import { StoryFn } from '@storybook/react-vite';
 
 import { useGetTableOfContents } from '../../hooks/useGetTableOfContents';
 import { TableOfContents } from './';
@@ -58,7 +57,7 @@ export default {
   },
 };
 
-export const Playground: Story<{
+export const Playground: StoryFn<{
   nodeSlug: string;
   projectId: string;
   branchSlug?: string;
