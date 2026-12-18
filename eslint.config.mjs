@@ -14,6 +14,7 @@ export default [
       '**/coverage',
       '**/dist',
       '**/dist-storybook',
+      'netlify-publish/**',
       '**/.cache-loader',
       '**/node_modules',
       '**/.yalc',

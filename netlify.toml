@@ -1,2 +1,9 @@
+# Shared by the three Netlify sites that build from this repository (stoplight-elements,
+# stoplight-elements-dev-portal-storybook and stoplight-elements-demo). Netlify has no per-site
+# settings in this file, so one script picks the build from the site's name, see scripts/netlify-build.mjs.
+[build]
+  command = "node scripts/netlify-build.mjs"
+  publish = "netlify-publish"
+
 [build.environment]
   NODE_VERSION = "22"

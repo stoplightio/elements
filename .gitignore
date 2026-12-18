@@ -18,6 +18,7 @@ build
 dist
 docs-auto
 dist-storybook
+netlify-publish
 
 # misc
 .DS_Store
