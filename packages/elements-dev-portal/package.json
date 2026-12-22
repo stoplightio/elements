@@ -64,7 +64,6 @@
     ]
   },
   "dependencies": {
-    "@scarf/scarf": "^1.4.0",
     "@stoplight/elements-core": "~9.0.30",
     "@stoplight/markdown-viewer": "^5.7.1",
     "@stoplight/mosaic": "^1.53.5",
