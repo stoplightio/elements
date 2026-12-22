@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 
 import { safeStringify } from '@stoplight/yaml';
-import { act, renderHook } from '@testing-library/react-hooks';
+import { act, renderHook } from '@testing-library/react';
 import { saveAs } from 'file-saver';
 
 import { InstagramAPI as bundledJson } from '../__fixtures__/api-descriptions/Instagram';
@@ -10,11 +10,14 @@ import { todosApiBundled as bundledYaml } from '../__fixtures__/api-descriptions
 import { zoomApiYaml as yaml } from '../__fixtures__/api-descriptions/zoomApiYaml';
 import { useExportDocumentProps } from './useExportDocumentProps';
 
-jest.mock('file-saver');
+vi.mock('file-saver', () => {
+  const saveAs = vi.fn();
+  return { default: { saveAs }, saveAs };
+});
 
 describe('useExportDocumentProps', () => {
   afterEach(() => {
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
   it('exports json document', () => {
     const data = renderHook(() =>

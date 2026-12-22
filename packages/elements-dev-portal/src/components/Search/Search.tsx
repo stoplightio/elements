@@ -28,14 +28,19 @@ export type SearchResultsListProps = {
   isEmbedded?: boolean;
   showDivider?: boolean;
   onClick: (result: NodeSearchResult) => void;
+  /** Gives access to the list, to move focus to it */
+  listBoxRef?: React.Ref<HTMLDivElement>;
 };
 
 const SearchImpl = ({ isLoading, search, searchResults, isOpen, onClose, onClick, onSearch }: SearchProps) => {
   const listBoxRef = React.useRef<HTMLDivElement>(null);
 
-  const onChange = React.useCallback(e => onSearch(e.currentTarget.value), [onSearch]);
+  const onChange = React.useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => onSearch(e.currentTarget.value),
+    [onSearch],
+  );
 
-  const onKeyDown = React.useCallback(e => {
+  const onKeyDown = React.useCallback((e: React.KeyboardEvent) => {
     // Focus the search results on arrow down
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -61,7 +66,7 @@ const SearchImpl = ({ isLoading, search, searchResults, isOpen, onClose, onClick
       isOpen={!!isOpen}
       onClose={onClose}
     >
-      <SearchResultsList searchResults={searchResults} onClick={onClick} />
+      <SearchResultsList searchResults={searchResults} onClick={onClick} listBoxRef={listBoxRef} />
     </Modal>
   );
 };
@@ -71,10 +76,10 @@ export const SearchResultsList = ({
   onClick,
   isEmbedded,
   showDivider = true,
+  listBoxRef,
 }: SearchResultsListProps) => {
-  const listBoxRef = React.useRef<HTMLDivElement>(null);
   const onSelectionChange = React.useCallback(
-    keys => {
+    (keys: Set<React.Key>) => {
       const selectedId = keys.values().next().value;
       const selectedResult = searchResults?.find(
         searchResult => `${searchResult.id}-${searchResult.project_id}` === selectedId,

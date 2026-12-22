@@ -1,17 +1,42 @@
 {
-  "extends": "@stoplight/scripts/tsconfig.json",
-  "include": ["./cypress"],
   "compilerOptions": {
-    "esModuleInterop": true,
-    "baseUrl": "./packages",
+    "target": "es2020",
+    "module": "esnext",
     "lib": ["es2021", "dom"],
+    "moduleResolution": "bundler",
+    // `@stoplight/markdown-viewer` and `@stoplight/json-schema-viewer` only expose their types under the `require`
+    // condition; without it tsc reports TS7016 for both.
+    "customConditions": ["require"],
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom/vitest"],
+    "jsx": "react-jsx",
+
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnreachableCode": false,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUncheckedSideEffectImports": false,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+
+    "declaration": true,
+    "removeComments": true,
+    "outDir": "dist",
+    "rootDir": ".",
+
     "paths": {
-      "@stoplight/elements": ["./elements/src"],
-      "@stoplight/elements/*": ["./elements/src/*"],
-      "@stoplight/elements-dev-portal": ["./elements-dev-portal/src"],
-      "@stoplight/elements-dev-portal/*": ["./elements-dev-portal/src/*"],
-      "@stoplight/elements-core": ["./elements-core/src"],
-      "@stoplight/elements-core/*": ["./elements-core/src/*"]
+      "@test-utils/*": ["./test-utils/*"],
+      "@stoplight/elements": ["./packages/elements/src"],
+      "@stoplight/elements/*": ["./packages/elements/src/*"],
+      "@stoplight/elements-dev-portal": ["./packages/elements-dev-portal/src"],
+      "@stoplight/elements-dev-portal/*": ["./packages/elements-dev-portal/src/*"],
+      "@stoplight/elements-core": ["./packages/elements-core/src"],
+      "@stoplight/elements-core/*": ["./packages/elements-core/src/*"]
     }
   }
 }

@@ -2,6 +2,8 @@ import {
   type CustomLinkComponent,
   findFirstNode,
   ReactRouterMarkdownLink,
+  RecordNavigationCommits,
+  Redirect,
   RouterTypeContext,
   RoutingProps,
   ScrollToHashElement,
@@ -12,7 +14,6 @@ import {
 import * as React from 'react';
 import {
   Link,
-  Navigate,
   Outlet,
   Route,
   Routes,
@@ -20,7 +21,7 @@ import {
   useNavigate,
   useOutletContext,
   useParams,
-} from 'react-router-dom';
+} from 'react-router';
 
 import { BranchSelector } from '../components/BranchSelector';
 import { DevPortalProvider } from '../components/DevPortalProvider';
@@ -123,7 +124,7 @@ const StoplightProjectImpl: React.FC<StoplightProjectProps> = ({ projectId, coll
   if (!nodeSlug && isTocFetched && tableOfContents?.items) {
     const firstNode = findFirstNode(tableOfContents.items);
     if (firstNode) {
-      return <Navigate to={branchSlug ? `branches/${branchSlug}/${firstNode.slug}` : `${firstNode.slug}`} replace />;
+      return <Redirect to={branchSlug ? `branches/${branchSlug}/${firstNode.slug}` : `${firstNode.slug}`} replace />;
     }
   }
 
@@ -202,7 +203,7 @@ const ProjectNode: React.FC<StoplightProjectProps> = ({
 
   if (node?.slug && nodeSlug !== node.slug) {
     // Handle redirect to node's slug
-    return <Navigate to={branchSlug ? `/branches/${branchSlug}/${node.slug}` : `/${node.slug}`} replace />;
+    return <Redirect to={branchSlug ? `/branches/${branchSlug}/${node.slug}` : `/${node.slug}`} replace />;
   }
 
   return (
@@ -234,12 +235,14 @@ const StoplightProjectRouter = ({
   const outerRouter = useInRouterContext();
 
   const InternalRoutes = () => (
-    <Routes>
-      <Route path="/" element={<StoplightProjectImpl {...props} />}>
-        <Route path="/branches/:branchSlug/*" element={<ProjectNode {...props} />} />
-        <Route path="/*" element={<ProjectNode {...props} />} />
-      </Route>
-    </Routes>
+    <RecordNavigationCommits>
+      <Routes>
+        <Route path="/" element={<StoplightProjectImpl {...props} />}>
+          <Route path="/branches/:branchSlug/*" element={<ProjectNode {...props} />} />
+          <Route path="/*" element={<ProjectNode {...props} />} />
+        </Route>
+      </Routes>
+    </RecordNavigationCommits>
   );
 
   if (!outerRouter) {

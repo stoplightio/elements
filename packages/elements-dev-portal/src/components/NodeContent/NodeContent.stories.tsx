@@ -1,5 +1,4 @@
-import { Story } from '@storybook/react';
-import * as React from 'react';
+import { StoryFn } from '@storybook/react-vite';
 
 import { useGetNodeContent } from '../../hooks/useGetNodeContent';
 import { NodeContent } from './';
@@ -53,7 +52,7 @@ export default {
   },
 };
 
-export const Playground: Story<{ nodeSlug: string; projectId: string; branchSlug?: string }> = args => (
+export const Playground: StoryFn<{ nodeSlug: string; projectId: string; branchSlug?: string }> = args => (
   <NodeContentWrapper {...args} />
 );
 

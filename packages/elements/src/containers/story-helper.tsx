@@ -1,13 +1,11 @@
 import { ElementsOptionsProvider } from '@stoplight/elements-core/context/Options';
 import { MarkdownViewer } from '@stoplight/markdown-viewer';
 import { Box } from '@stoplight/mosaic';
-import * as React from 'react';
 
 /**
  * Renders the known x-enum-Description vendor extension
  * @returns React.ReactElement
  */
-// eslint-disable-next-line storybook/prefer-pascal-case
 export const renderExtensionRenderer = (props: any) => {
   const { nestingLevel, schemaNode: node, vendorExtensions } = props;
 

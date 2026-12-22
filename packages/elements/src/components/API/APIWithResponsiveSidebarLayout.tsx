@@ -1,14 +1,15 @@
 import {
   ElementsOptionsProvider,
   ExportButtonProps,
+  type ExtensionAddonRenderer,
   ParsedDocs,
+  Redirect,
   resolveRelativeLink,
   ResponsiveSidebarLayout,
 } from '@stoplight/elements-core';
-import { ExtensionAddonRenderer } from '@stoplight/elements-core/components/Docs';
 import { NodeType } from '@stoplight/types';
 import * as React from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 import { ServiceNode } from '../../utils/oas/types';
 import { computeAPITree, findFirstNodeSlug, isInternal, resolveRelativePath } from './utils';
@@ -82,12 +83,12 @@ export const APIWithResponsiveSidebarLayout: React.FC<SidebarLayoutProps> = ({
     const firstSlug = findFirstNodeSlug(tree);
 
     if (firstSlug) {
-      return <Navigate to={resolveRelativeLink(firstSlug)} replace />;
+      return <Redirect to={resolveRelativeLink(firstSlug)} replace />;
     }
   }
 
   if (hideInternal && node && isInternal(node)) {
-    return <Navigate to="." replace />;
+    return <Redirect to="." replace />;
   }
 
   const handleTocClick = () => {

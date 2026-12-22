@@ -1,6 +1,5 @@
 import { Flex } from '@stoplight/mosaic';
-import { Story } from '@storybook/react';
-import * as React from 'react';
+import { StoryFn } from '@storybook/react-vite';
 
 import { TableOfContents } from './TableOfContents';
 import { TableOfContentsProps } from './types';
@@ -13,7 +12,7 @@ export default {
   },
 };
 
-export const Playground: Story<TableOfContentsProps> = args => (
+export const Playground: StoryFn<TableOfContentsProps> = args => (
   <Flex justifyContent="center" style={{ width: '300px' }}>
     <TableOfContents {...args} />
   </Flex>

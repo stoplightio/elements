@@ -16,8 +16,8 @@
     "@angular/core": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
-    "@stoplight/elements": "^9.0.0",
-    "@stoplight/elements-dev-portal": "^3.0.0",
+    "@stoplight/elements": "^10.0.0",
+    "@stoplight/elements-dev-portal": "^4.0.0",
     "rxjs": "^7.8.0",
     "tslib": "^2.8.0"
   },
@@ -28,7 +28,7 @@
     "serve": "^14.2.0",
     "typescript": "~5.9.0"
   },
-  "resolutions": {
+  "overrides": {
     "minimatch": "^9.0.6",
     "xml-parser-xo": "4.1.5",
     "tar": "^7.5.19",

@@ -1,9 +1,9 @@
 import '../index';
 
-import { Story } from '@storybook/react';
+import { StoryFn } from '@storybook/react-vite';
 import React from 'react';
 
-declare global {
+declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
       'elements-stoplight-project': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-const Template: Story = (props: any) => <elements-stoplight-project {...props} />;
+const Template: StoryFn = (props: any) => <elements-stoplight-project {...props} />;
 
 export default {
   title: 'web-components/StoplightProject',
@@ -25,9 +25,9 @@ export default {
   },
 };
 
-export const defaultProject = Template.bind({});
-defaultProject.storyName = "Stoplight's Demo workspace";
-defaultProject.args = {
+export const DefaultProject = Template.bind({});
+DefaultProject.storyName = "Stoplight's Demo workspace";
+DefaultProject.args = {
   projectId: 'cHJqOjYwNjYx',
   platformUrl: 'https://stoplight.io',
 };

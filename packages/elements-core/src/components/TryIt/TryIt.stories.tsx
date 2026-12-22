@@ -1,5 +1,4 @@
-import { Meta, Story } from '@storybook/react';
-import * as React from 'react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 
 import { examplesRequestBody } from '../../__fixtures__/operations/examples-request-body';
 import { httpOperation as multipartOperation } from '../../__fixtures__/operations/multipart-formdata-post';
@@ -17,7 +16,7 @@ export default {
   component: TryIt,
 } as Meta<TryItProps>;
 
-const Template: Story<TryItProps> = args => <TryIt {...args} />;
+const Template: StoryFn<TryItProps> = args => <TryIt {...args} />;
 
 export const SimpleGET = Template.bind({});
 SimpleGET.args = {

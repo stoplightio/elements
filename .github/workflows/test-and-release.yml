@@ -3,6 +3,9 @@ on:
   push:
     branches:
     - main
+  pull_request:
+    branches:
+    - main
 
 jobs:
   lint-and-check:
@@ -10,12 +13,12 @@ jobs:
     container:
       image: node:24
     steps:
-    - uses: actions/checkout@v4.1.0
-    - run: yarn --frozen-lockfile
-    - run: yarn type-check
-    - run: yarn lint
-    - run: yarn test.prod
-    - uses: actions/upload-artifact@v4.1.0
+    - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608 # v4.1.0
+    - run: npm ci
+    - run: npm run type-check
+    - run: npm run lint
+    - run: npm run test.prod
+    - uses: actions/upload-artifact@1eb3cb2b3e0f29609092a73eb033bb759a334595 # v4.1.0
       with:
         name: test-results
         path: test-results
@@ -24,13 +27,16 @@ jobs:
     container:
       image: node:24
     steps:
-    - uses: actions/checkout@v4.1.0
-    - run: yarn --frozen-lockfile
-    - run: yarn build
-    - uses: actions/upload-artifact@v4.1.0
+    - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608 # v4.1.0
+    - run: npm ci
+    - run: npm run build
+    - name: Install the built packages like an app does
+      run: npm run test.consumer
+    - uses: actions/upload-artifact@1eb3cb2b3e0f29609092a73eb033bb759a334595 # v4.1.0
       with:
         name: build-output
         path: |
+          demo/package.json
           packages/elements/dist/
           packages/elements/package.json
           packages/elements-core/dist/
@@ -39,120 +45,133 @@ jobs:
           packages/elements-dev-portal/package.json
           examples/
           examples-dev/
-          cypress/
-          cypress.config.ts
+          e2e/
+          playwright.config.ts
           tsconfig.json
-          node_modules/@stoplight/scripts/
           use-local-elements.sh
           package.json
-          yarn.lock
-          lerna.json
+          package-lock.json
   build-docs:
     runs-on: ubuntu-latest
     container:
       image: node:24
     steps:
-    - uses: actions/checkout@v4.1.0
-    - run: yarn --frozen-lockfile
-    - run: yarn build.docs
+    - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608 # v4.1.0
+    - run: npm ci
+    - run: npm run build.docs
   e2e-react-vite:
     runs-on: ubuntu-latest
     container:
-      image: cypress/base:22.21.0
+      image: node:24
       env:
         TERM: xterm
     needs:
     - build
     env:
       example-name: react-vite
+      # Playwright's Firefox refuses to start as root when $HOME is not owned by root,
+      # which is the case for /github/home inside a job container.
+      HOME: /root
     steps:
-    - uses: actions/download-artifact@v4.1.3
+    - uses: actions/download-artifact@87c55149d96e628cc2ef7e6fc2aab372015aec85 # v4.1.3
       with:
         name: build-output
         path: ./
     - name: Install root dependencies
-      run: yarn --frozen-lockfile
+      run: npm ci
     - name: Example - use local builds
-      run: yarn copy:${{ env.example-name }}
+      run: npm run copy:${{ env.example-name }}
     - name: Example - Install dependencies
-      run: yarn install
+      run: npm install
       working-directory: ./examples-dev/${{ env.example-name }}
     - name: Example - Build
-      run: yarn build
+      run: npm run build
       working-directory: ./examples-dev/${{ env.example-name }}
+    - name: Install Playwright browser
+      run: npx playwright install --with-deps chromium firefox webkit
     - name: Run E2E checks
-      run: yarn e2e:run:${{ env.example-name }}
-    - uses: actions/upload-artifact@v4.1.0
+      run: npm run e2e:run:${{ env.example-name }}
+    - uses: actions/upload-artifact@1eb3cb2b3e0f29609092a73eb033bb759a334595 # v4.1.0
       if: always()
       with:
         name: e2e-react-vite-results
-        path: cypress/results
+        path: e2e-results
   e2e-angular:
     runs-on: ubuntu-latest
     container:
-      image: cypress/base:22.21.0
+      image: node:24
       env:
         TERM: xterm
     needs:
     - build
     env:
       example-name: angular
+      # Playwright's Firefox refuses to start as root when $HOME is not owned by root,
+      # which is the case for /github/home inside a job container.
+      HOME: /root
     steps:
-    - uses: actions/download-artifact@v4.1.3
+    - uses: actions/download-artifact@87c55149d96e628cc2ef7e6fc2aab372015aec85 # v4.1.3
       with:
         name: build-output
         path: ./
     - name: Install root dependencies
-      run: yarn --frozen-lockfile
+      run: npm ci
     - name: Example - use local builds
-      run: yarn copy:${{ env.example-name }}
+      run: npm run copy:${{ env.example-name }}
     - name: Example - Install dependencies
-      run: yarn install
+      run: npm install
       working-directory: ./examples-dev/${{ env.example-name }}
     - name: Example - Build
-      run: yarn build
+      run: npm run build
       working-directory: ./examples-dev/${{ env.example-name }}
+    - name: Install Playwright browser
+      run: npx playwright install --with-deps chromium firefox webkit
     - name: Run E2E checks
-      run: yarn e2e:run:${{ env.example-name }}
-    - uses: actions/upload-artifact@v4.1.0
+      run: npm run e2e:run:${{ env.example-name }}
+    - uses: actions/upload-artifact@1eb3cb2b3e0f29609092a73eb033bb759a334595 # v4.1.0
       if: always()
       with:
         name: e2e-angular-results
-        path: cypress/results
+        path: e2e-results
   e2e-static-html:
     runs-on: ubuntu-latest
     container:
-      image: cypress/base:22.21.0
+      image: node:24
       env:
         TERM: xterm
     needs:
     - build
     env:
       example-name: static-html
+      # Playwright's Firefox refuses to start as root when $HOME is not owned by root,
+      # which is the case for /github/home inside a job container.
+      HOME: /root
     steps:
-    - uses: actions/download-artifact@v4.1.3
+    - uses: actions/download-artifact@87c55149d96e628cc2ef7e6fc2aab372015aec85 # v4.1.3
       with:
         name: build-output
         path: ./
     - name: Install root dependencies
-      run: yarn --frozen-lockfile
+      run: npm ci
     - name: Example - use local builds
-      run: yarn copy:${{ env.example-name }}
+      run: npm run copy:${{ env.example-name }}
     - name: Example - Install dependencies
-      run: yarn install
+      run: npm install
       working-directory: ./examples-dev/${{ env.example-name }}
     - name: Example - Build
-      run: yarn build
+      run: npm run build
       working-directory: ./examples-dev/${{ env.example-name }}
+    - name: Install Playwright browser
+      run: npx playwright install --with-deps chromium firefox webkit
     - name: Run E2E checks
-      run: yarn e2e:run:${{ env.example-name }}
-    - uses: actions/upload-artifact@v4.1.0
+      run: npm run e2e:run:${{ env.example-name }}
+    - uses: actions/upload-artifact@1eb3cb2b3e0f29609092a73eb033bb759a334595 # v4.1.0
       if: always()
       with:
         name: e2e-static-html-results
-        path: cypress/results
+        path: e2e-results
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     container:
       image: node:24
@@ -164,12 +183,12 @@ jobs:
     - e2e-static-html
     - e2e-angular
     steps:
-    - uses: actions/checkout@v4.1.0
+    - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608 # v4.1.0
     - name: Configure Git safe directory
       run: git config --global --add safe.directory /__w/elements/elements
     - name: Install Dependencies
-      run: yarn --frozen-lockfile
+      run: npm ci
     - name: Set NPM Token
       run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" >> ~/.npmrc
     - name: Run Release Script
-      run: yarn release
+      run: npm run release
