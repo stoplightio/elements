@@ -76,6 +76,15 @@ And you should see the API reference documentation for the Zoom API.
 
 ## Configuration
 
+In React (including Docusaurus), pass a boolean to `hideTryIt`. Use `hideTryIt={false}` to show Try It. Writing `hideTryIt="false"` hides the panel because the string `"false"` is truthy in JavaScript.
+
+You can also control the panel with a boolean variable.
+
+```jsx
+const readOnly = false;
+<API apiDescriptionUrl="/openapi.yaml" hideTryIt={readOnly} />
+```
+
 See [Elements Configuration Options](elements-options.md).
 
 ## Examples
