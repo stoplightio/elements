@@ -102,27 +102,28 @@ export const getQueryParams = ({
         acc.push({ name: param.name, value });
       }
     } else if (param.schema?.type === 'array' && value) {
-      let nested: string[];
+      const separator = delimiter[param.style as keyof typeof delimiter] ?? delimiter[HttpParamStyles.Form];
+      let parsed: unknown;
       try {
-        const parsed = JSON.parse(value);
-        if (typeof parsed === 'string') {
-          nested = parsed.split(delimiter[param.style as keyof typeof delimiter]);
-        } else if (Array.isArray(parsed)) {
-          nested = parsed;
-        } else {
-          throw Error();
-        }
+        parsed = JSON.parse(value);
       } catch (e) {
+        const { items } = param.schema;
+        // Accept plain text for string arrays without masking malformed JSON.
+        const stringItems = items && typeof items === 'object' && !Array.isArray(items) && items.type === 'string';
+        if (stringItems && !/^\s*[[{"]/.test(value)) {
+          parsed = value;
+        }
+      }
+
+      const nested = typeof parsed === 'string' ? parsed.split(separator) : parsed;
+      if (!Array.isArray(nested)) {
         throw new Error(`Cannot use param value "${value}". JSON array expected.`);
       }
 
       if (explode) {
         acc.push(...nested.map(value => ({ name: param.name, value: value.toString() })));
       } else {
-        acc.push({
-          name: param.name,
-          value: nested.join(delimiter[param.style as keyof typeof delimiter] ?? delimiter[HttpParamStyles.Form]),
-        });
+        acc.push({ name: param.name, value: nested.join(separator) });
       }
     } else {
       acc.push({ name: param.name, value });

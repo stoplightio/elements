@@ -1,4 +1,4 @@
-import { IHttpOperation } from '@stoplight/types';
+import { HttpParamStyles, IHttpOperation } from '@stoplight/types';
 
 import { operation as minimalOperation } from '../../__fixtures__/operations/operation-minimal';
 import httpOperation from '../../__fixtures__/operations/operation-parameters';
@@ -88,6 +88,37 @@ describe('Build Request', () => {
         { name: 'items_pipes', value: 'second' },
         { name: 'items_pipes_not_exploded', value: 'first|second' },
       ]);
+    });
+
+    it('Accepts plain delimited values for arrays of strings', () => {
+      const schema = { type: 'array', items: { type: 'string' }, nullable: false } as const;
+      const operation: IHttpOperation = {
+        ...minimalOperation,
+        request: {
+          query: [
+            { id: 'tags', name: 'tags', style: HttpParamStyles.Form, schema },
+            { id: 'words', name: 'words', style: HttpParamStyles.SpaceDelimited, schema },
+            { id: 'codes', name: 'codes', style: HttpParamStyles.PipeDelimited, schema, explode: false },
+          ],
+        },
+      };
+
+      const params = getQueryParams({
+        httpOperation: operation,
+        parameterValues: { tags: 'one,two', words: 'first second', codes: 'A|B' },
+      });
+
+      expect(params).toStrictEqual([
+        { name: 'tags', value: 'one' },
+        { name: 'tags', value: 'two' },
+        { name: 'words', value: 'first' },
+        { name: 'words', value: 'second' },
+        { name: 'codes', value: 'A|B' },
+      ]);
+
+      expect(() => getQueryParams({ httpOperation: operation, parameterValues: { tags: ' ["one",' } })).toThrowError(
+        'JSON array expected',
+      );
     });
 
     it('Splits string arrays by a respective delimiter', () => {
